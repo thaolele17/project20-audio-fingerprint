@@ -2,13 +2,14 @@
 # make clean  : xoá file đã biên dịch
 CXX      = g++
 CXXFLAGS = -O2 -std=c++17 -Wall
-LIBS     = -lsqlite3
+LIBS     = -lsqlite3 -pthread
+GUI_LIBS = -lSDL2 -lSDL2_ttf
 CORE     = audio.o fingerprint.o database.o matcher.o
 
 all: fp fpeval test_fingerprint
 
-fp: fp.o $(CORE) oled.o
-	$(CXX) -o $@ $^ $(LIBS)
+fp: fp.o $(CORE) display.o
+	$(CXX) -o $@ $^ $(LIBS) $(GUI_LIBS)
 
 fpeval: fpeval.o $(CORE)
 	$(CXX) -o $@ $^ $(LIBS)
