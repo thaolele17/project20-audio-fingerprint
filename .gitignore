@@ -1,0 +1,11 @@
+# File đã biên dịch
+*.o
+fp
+fpeval
+test_fingerprint
+# Sinh ra khi chạy
+fp.db
+fp.db-*
+results.csv
+# Dữ liệu lớn, mỗi người tự tải (xem README)
+data/
