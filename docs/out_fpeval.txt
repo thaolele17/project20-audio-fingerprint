@@ -1,0 +1,15 @@
+899 bai trong database, 101 bai la
+
+| Dieu kien | doan 5 s | doan 10 s |
+|---|---|---|
+| clean | 95% | 100% |
+| white SNR 20dB | 80% | 90% |
+| white SNR 10dB | 80% | 85% |
+| white SNR 0dB | 85% | 95% |
+| MP3 64k | 85% | 95% |
+| MP3 32k | 80% | 95% |
+| AAC 64k | 95% | 90% |
+| AAC 32k | 100% | 80% |
+| bai la: nhan nham | 0% | 0% |
+
+Moi o = 20 doan thu. Thoi gian xu ly trung binh 299 ms/doan. Da luu results.csv
