@@ -7,9 +7,12 @@ Team: Nguyễn Diệu My (20233869), Hà Huyền Thu (20233881), Lê Thị Thả
 Course: Embedded Multimedia Systems – HUST
 
 ## Hardware
-- Raspberry Pi 4 Model B, 4 GB, Raspberry Pi OS 64-bit
-- USB microphone
-- 7-inch HDMI display, 1024x600, USB touch (micro-HDMI port 0 + USB)
+
+    Raspberry Pi 4 Model B, 4 GB, Raspberry Pi OS 64-bit
+    USB microphone
+    7-inch HDMI display, 1024x600, USB touch (micro-HDMI port 0 + USB)
+
+
 
 ## Build
     sudo apt install -y build-essential libsqlite3-dev ffmpeg alsa-utils \
@@ -18,7 +21,7 @@ Course: Embedded Multimedia Systems – HUST
 
 ## Data
 Download GTZAN (Kaggle: "GTZAN Dataset - Music Genre Classification") and copy
-`genres_original/` into `data/`. Put advertisement clips (mp3) into `data/ads/`.
+genres_original/ into data/. Put advertisement clips (mp3) into data/ads/.
 The first 90 tracks of each genre are indexed (899 tracks; jazz.00054.wav is corrupt);
 tracks 90–99 are kept out of the database to test false positives.
 
@@ -31,13 +34,29 @@ tracks 90–99 are kept out of the database to test false positives.
     ./fpeval data/genres_original --n 20             # WP3 robustness evaluation
 
 ## Files
-- fingerprint.cpp: STFT (radix-2 FFT, NEON), peak picking, peak-pair hashing (WP1)
-- database.cpp, matcher.cpp: SQLite storage, time-offset histogram matching (WP2)
-- fpeval.cpp: robustness tests under white noise and MP3/AAC (WP3)
-- audio.cpp: FFmpeg decoding, ALSA recording; display.cpp: SDL2 full-screen touch GUI
+
+    fingerprint.cpp: STFT (radix-2 FFT, NEON), peak picking, peak-pair hashing (WP1)
+    database.cpp, matcher.cpp: SQLite storage, time-offset histogram matching (WP2)
+    fpeval.cpp: robustness tests under white noise and MP3/AAC (WP3)
+    audio.cpp: FFmpeg decoding, ALSA recording; display.cpp: SDL2 full-screen touch GUI
+
+
 
 ## Results (Raspberry Pi 4, 20 clips per cell)
-<paste the table from docs/out_fpeval.txt here>
+Correct identification rate, by length of the test clip:
+
+| Condition | 5 s clip | 10 s clip |
+|---|---|---|
+| Clean | 95% | 100% |
+| White noise, SNR 20 dB | 80% | 90% |
+| White noise, SNR 10 dB | 80% | 85% |
+| White noise, SNR 0 dB | 85% | 95% |
+| MP3 64 kbps | 85% | 95% |
+| MP3 32 kbps | 80% | 95% |
+| AAC 64 kbps | 95% | 90% |
+| AAC 32 kbps | 100% | 80% |
+| Unknown tracks wrongly identified | 0% | 0% |
 
 Average processing time: 299 ms per clip. Unknown tracks wrongly identified: 0%.
-Raw results: docs/results_pi.csv. Full report: docs/[ten-bao-cao].pdf
+Raw results: docs/results_pi.csv; console output: docs/out_fpeval.txt.
+Full report: to be added to docs/.
